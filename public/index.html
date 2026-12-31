@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="GV Travels — Book popular tourist destinations and flight tickets with full-screen 5-minute video previews, arranged food, luxury stays, exclusive offers, and complimentary end-of-tour gifts.">
+  <meta name="theme-color" content="#0a0a0c">
+  <title>GV Travels — Royal Tours &amp; Flight Bookings</title>
+  <link rel="icon" type="image/jpeg" href="/assets/images/gv-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=2">
+</head>
+<body>
+  <!-- =========================================================
+       PRE-OPEN INTRO SPLASH SCREEN (Video + GV Logo Front)
+       ========================================================= -->
+  <section id="introSplash" class="intro-splash" aria-label="Welcome to GV Travels">
+    <div class="intro-media" id="introMedia">
+      <!-- Real uploaded intro video mounts here automatically if placed at /assets/videos/intro.mp4 -->
+      <video id="introVideoEl" class="intro-video hidden" playsinline muted loop preload="auto"></video>
+      <!-- Cinematic fallback reel using generated photography -->
+      <div class="intro-reel" id="introReel">
+        <img src="/assets/images/hero-aviation.jpg" alt="" class="intro-slide active">
+        <img src="/assets/images/taj-mahal.jpg" alt="" class="intro-slide">
+        <img src="/assets/images/goa-beach.jpg" alt="" class="intro-slide">
+        <img src="/assets/images/kerala-munnar.jpg" alt="" class="intro-slide">
+        <img src="/assets/images/paris-eiffel.jpg" alt="" class="intro-slide">
+      </div>
+      <div class="intro-scrim"></div>
+    </div>
+
+    <div class="intro-content">
+      <div class="intro-logo-frame">
+        <img src="/assets/images/gv-logo.jpg" alt="GV Travels Royal Crown Logo" class="intro-logo">
+      </div>
+      <p class="intro-eyebrow">Official Royal Travel Partner</p>
+      <h2 class="intro-brand">GV TRAVELS</h2>
+      <p class="intro-sub">Tourist Places · Flight Tickets · Food &amp; Stay · End-of-Tour Gifts</p>
+
+      <div class="intro-actions">
+        <button type="button" id="enterSiteBtn" class="btn btn-primary btn-lg">
+          <span>Enter Website</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <label class="btn btn-ghost btn-sm intro-upload-label" title="Preview your own intro video right now">
+          <input type="file" id="introCustomVideoInput" accept="video/*" hidden>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          <span>Play Your Intro Video</span>
+        </label>
+      </div>
+      <div class="intro-hint">5-minute full-screen previews available for every destination before booking</div>
+    </div>
+
+    <button type="button" id="skipIntroBtn" class="intro-skip" aria-label="Skip intro">Skip</button>
+  </section>
+
+  <!-- Fixed Subtle Background Logo Watermark (visible after entering site) -->
+  <div class="bg-watermark" aria-hidden="true">
+    <img src="/assets/images/gv-logo.jpg" alt="">
+  </div>
+
+  <!-- =========================================================
+       MAIN HEADER & NAVIGATION
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brandLink" aria-label="GV Travels Home">
+        <img src="/assets/images/gv-logo.jpg" alt="GV Logo" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">GV TRAVELS</span>
+          <span class="brand-tag">Tours &amp; Aviation</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#destinations">Places</a>
+        <a href="#flights">Flights</a>
+        <a href="#plans">Plans</a>
+        <a href="#inclusions">Food &amp; Gifts</a>
+        <a href="#offers">Offers</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="replayIntroBtn" class="btn btn-icon" title="Watch Intro Again" aria-label="Replay Intro Video">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <button type="button" id="openBookingsBtn" class="btn btn-outline btn-sm">
+          <span>My Bookings</span>
+          <span id="bookingsBadge" class="badge-count hidden">0</span>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#destinations" class="drawer-link">Popular Tourist Places</a>
+    <a href="#flights" class="drawer-link">Book Flight Tickets</a>
+    <a href="#plans" class="drawer-link">Tour Plans &amp; Prices</a>
+    <a href="#inclusions" class="drawer-link">Food, Stay &amp; Gifts</a>
+    <a href="#offers" class="drawer-link">Special Offers</a>
+    <button type="button" id="drawerBookingsBtn" class="btn btn-primary btn-block">View My Bookings</button>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="home">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="/assets/images/hero-aviation.jpg" alt="Wide-body passenger aircraft soaring above twilight clouds" class="hero-img">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-text">
+          <p class="eyebrow">GV Travels · Worldwide Tours &amp; Plane Tickets</p>
+          <h1>See Every Place in Full Screen Before You Fly.</h1>
+          <p class="hero-lead">
+            Explore India’s and the world’s most visited, most popular, and most beautiful destinations. Every ticket comes with arranged meals, comfortable hotel stays, guided sightseeing, and a complimentary gift at the end of your tour.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#destinations" class="btn btn-primary btn-lg">Explore Tourist Places</a>
+            <a href="#flights" class="btn btn-glass btn-lg">Book Plane Tickets</a>
+          </div>
+          <div class="hero-proof">
+            <div>
+              <strong>5:00 Min</strong>
+              <span>Fullscreen tour video</span>
+            </div>
+            <div class="proof-divider"></div>
+            <div>
+              <strong>All-Inclusive</strong>
+              <span>Food, stay &amp; travel</span>
+            </div>
+            <div class="proof-divider"></div>
+            <div>
+              <strong>Free Gift</strong>
+              <span>End-of-tour keepsake</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR TOURIST PLACES -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Curated Destinations</p>
+            <h2>Most Popular Tourist Places</h2>
+            <p class="section-sub">Watch a full-screen 5-minute video tour of any destination before booking your seat.</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter destinations">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Places</button>
+            <button type="button" class="filter-tab" data-filter="most-visited" role="tab" aria-selected="false">Most Visited</button>
+            <button type="button" class="filter-tab" data-filter="most-popular" role="tab" aria-selected="false">Most Popular</button>
+            <button type="button" class="filter-tab" data-filter="most-beautiful" role="tab" aria-selected="false">Most Beautiful</button>
+          </div>
+        </div>
+
+        <div id="destinationsGrid" class="dest-grid" aria-live="polite">
+          <!-- Rendered dynamically from backend API /api/destinations -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FLIGHT TICKET BOOKING -->
+    <section class="section section-alt" id="flights">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">GV Aviation Desk</p>
+            <h2>Book Flight Tickets</h2>
+            <p class="section-sub">Domestic &amp; international routes with in-flight meals, optional hotel stays, and our signature arrival gift kit.</p>
+          </div>
+        </div>
+
+        <form id="flightSearchForm" class="flight-form" autocomplete="off">
+          <div class="field-group">
+            <label for="flightFrom">From</label>
+            <select id="flightFrom" name="from" required></select>
+          </div>
+          <button type="button" id="swapAirportsBtn" class="swap-btn" title="Swap departure and destination" aria-label="Swap airports">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          </button>
+          <div class="field-group">
+            <label for="flightTo">To</label>
+            <select id="flightTo" name="to" required></select>
+          </div>
+          <div class="field-group">
+            <label for="flightDate">Departure Date</label>
+            <input type="date" id="flightDate" name="date" required>
+          </div>
+          <div class="field-group">
+            <label for="flightPax">Travelers</label>
+            <select id="flightPax" name="passengers">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5 Guests</option>
+              <option value="6">6 Guests</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="flightCabin">Cabin Class</label>
+            <select id="flightCabin" name="cabin">
+              <option value="economy" selected>Economy</option>
+              <option value="business">Business</option>
+              <option value="first">First Royal</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary flight-submit">Search Flights</button>
+        </form>
+
+        <div id="flightResults" class="flight-results" aria-live="polite">
+          <!-- Populated dynamically via /api/flights/search -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFFERENT TOUR PLANS (Most Visited / Most Popular / Most Beautiful) -->
+    <section class="section" id="plans">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Tailored Packages</p>
+          <h2>Choose Your Tour Plan</h2>
+          <p class="section-sub">Flexible price tiers built for solo explorers, couples, and families — every tier includes food, comfortable sleep, guided visits, and gifts.</p>
+        </div>
+
+        <div id="plansGrid" class="plans-grid">
+          <!-- Populated dynamically via /api/plans -->
+        </div>
+      </div>
+    </section>
+
+    <!-- HOSPITALITY: FOOD, STAY, SIGHTSEEING & END-OF-TOUR GIFTS -->
+    <section class="section section-alt" id="inclusions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The GV Promise</p>
+            <h2>Every Booking Takes Care of Everything</h2>
+            <p class="section-sub">When you book a ticket with GV Travels, we arrange your meals, peaceful sleep, popular sightseeing, and surprise farewell gifts.</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            </div>
+            <h3>Food &amp; Dining Arranged</h3>
+            <p>Fresh breakfast, regional lunch, and gourmet dinner tailored to your choice — Vegetarian, Non-Vegetarian, Vegan, or Jain.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+            </div>
+            <h3>Sleep &amp; Luxury Stays</h3>
+            <p>Hand-inspected boutique hotels, beachfront infinity resorts, heritage havelis, and peaceful houseboats reserved before you arrive.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <h3>Popular Place Visits</h3>
+            <p>Guided itineraries covering iconic monuments, hidden viewpoints, cultural shows, and skip-the-line entry with private AC vehicles.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+            <h3>End-of-Tour Gifts</h3>
+            <p>Celebrate your journey with a complimentary GV keepsake gift box, framed tour album, artisan hamper, or executive flight kit.</p>
+          </article>
+        </div>
+
+        <div class="gifts-strip">
+          <div class="gifts-strip-head">
+            <h3>Pick Your Free Gift at Checkout</h3>
+            <span>Included at ₹0 extra on every confirmed booking</span>
+          </div>
+          <div id="giftsGrid" class="gifts-list">
+            <!-- Populated dynamically via /api/gifts -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTRACTIVE OFFERS -->
+    <section class="section" id="offers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Limited-Time Privileges</p>
+            <h2>Exclusive Travel Offers</h2>
+            <p class="section-sub">Click any offer below to copy and auto-apply its discount directly in your booking checkout.</p>
+          </div>
+          <div class="offer-timer" aria-label="Offer window countdown">
+            <span>Offer closes in</span>
+            <strong id="offerCountdown">08:42:19</strong>
+          </div>
+        </div>
+
+        <div id="offersGrid" class="offers-grid">
+          <!-- Populated dynamically via /api/offers -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/images/gv-logo.jpg" alt="GV Travels Logo" class="footer-logo">
+        <div>
+          <strong class="brand-name">GV TRAVELS</strong>
+          <p>Luxury tourist packages, flight ticket bookings, curated meals, peaceful stays, and unforgettable farewell gifts.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#destinations">Popular Places</a>
+        <a href="#flights">Flight Tickets</a>
+        <a href="#plans">Tour Plans</a>
+        <a href="#offers">Offers &amp; Coupons</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support &amp; Concierge</h4>
+        <span>24×7 Care: +91 98400 00000</span>
+        <span>Email: concierge@gvtravels.in</span>
+        <span>India &amp; International Bookings</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="footerYear">2026</span> GV Travels. All rights reserved.</span>
+      <span>Mobile-Ready · Backend Connected</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       5-MINUTE FULLSCREEN VIDEO TOUR MODAL
+       ========================================================= -->
+  <div id="videoModal" class="modal video-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+    <div class="video-stage" id="videoStage">
+      <div class="video-top-bar">
+        <div class="video-meta">
+          <img src="/assets/images/gv-logo.jpg" alt="GV" class="video-mini-logo">
+          <div>
+            <h3 id="videoModalTitle">Destination 5-Minute Tour</h3>
+            <span id="videoChapterLabel">Chapter 1 · 0:00 / 5:00</span>
+          </div>
+        </div>
+        <div class="video-top-actions">
+          <label class="btn btn-glass btn-sm" title="Load your own MP4/WebM video file">
+            <input type="file" id="customDestVideoInput" accept="video/*" hidden>
+            <span>Use Own Video</span>
+          </label>
+          <button type="button" id="videoFullscreenBtn" class="btn btn-glass btn-sm" aria-label="Toggle Fullscreen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            <span>Fullscreen</span>
+          </button>
+          <button type="button" id="closeVideoModalBtn" class="modal-close" aria-label="Close video preview">×</button>
+        </div>
+      </div>
+
+      <div class="video-viewport">
+        <!-- Native HTML5 video when a real video file is loaded/present -->
+        <video id="nativeTourVideo" class="native-tour-video hidden" playsinline controls></video>
+
+        <!-- Interactive 5:00 HD Cinematic Tour Mode -->
+        <div id="cinematicTourView" class="cinematic-tour-view">
+          <img id="tourFrameA" class="tour-frame active" alt="">
+          <img id="tourFrameB" class="tour-frame" alt="">
+          <div class="tour-vignette"></div>
+          <div class="tour-caption-box">
+            <span class="tour-chapter-pill" id="tourChapterPill">CHAPTER 1</span>
+            <h4 id="tourChapterTitle">Aerial Arrival</h4>
+            <p id="tourCaptionText">Preparing your 5-minute destination preview...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-controls" id="cinematicControls">
+        <div class="video-progress-wrap" id="videoProgressTrack" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0" tabindex="0">
+          <div class="video-progress-fill" id="videoProgressFill"></div>
+        </div>
+
+        <div class="video-controls-row">
+          <div class="video-controls-left">
+            <button type="button" id="tourPlayPauseBtn" class="ctrl-btn" aria-label="Pause or play">Pause</button>
+            <span class="video-time" id="videoTimeDisplay">00:00 / 05:00</span>
+            <button type="button" id="tourSpeedBtn" class="ctrl-btn">1×</button>
+            <button type="button" id="tourSoundBtn" class="ctrl-btn" aria-label="Toggle ambient sound">Sound Off</button>
+          </div>
+          <div class="video-controls-right">
+            <button type="button" id="videoBookNowBtn" class="btn btn-primary btn-sm">Book This Place</button>
+          </div>
+        </div>
+
+        <div class="video-chapters" id="videoChaptersBar">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOOKING & CHECKOUT MODAL (Tour + Flight)
+       ========================================================= -->
+  <div id="bookingModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="bookingModal"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="bookingTypeLabel">Tour Package Booking</p>
+          <h3 id="bookingModalTitle">Reserve Your Journey</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Close booking form">×</button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <form id="bookingForm" class="modal-body booking-form" novalidate>
+        <input type="hidden" id="bookType" value="tour">
+        <input type="hidden" id="bookDestId" value="">
+        <input type="hidden" id="bookFlightNumber" value="">
+        <input type="hidden" id="bookFlightFrom" value="">
+        <input type="hidden" id="bookFlightTo" value="">
+        <input type="hidden" id="bookFlightCabin" value="economy">
+
+        <div id="bookingHeroStrip" class="booking-hero-strip">
+          <img id="bookingHeroImg" src="/assets/images/taj-mahal.jpg" alt="">
+          <div>
+            <strong id="bookingItemTitle">Taj Mahal &amp; Royal Agra</strong>
+            <span id="bookingItemSub">Food, Stay, Sightseeing &amp; Gift Included</span>
+          </div>
+        </div>
+
+        <!-- Tour Plan Selector (only for tours) -->
+        <div id="tourPlanGroup" class="form-section">
+          <label class="form-label">Select Package Tier</label>
+          <div class="tier-options" id="tierOptions"></div>
+        </div>
+
+        <!-- Flight Hotel Add-on (only for flights) -->
+        <div id="flightStayAddonGroup" class="form-section hidden">
+          <label class="addon-toggle">
+            <input type="checkbox" id="bookAddStay">
+            <span>
+              <strong>Add 1-Night Arrival Hotel Stay &amp; Breakfast</strong>
+              <small>+₹3,499 per guest — peaceful sleep right after landing</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="bookName">Full Name *</label>
+            <input type="text" id="bookName" placeholder="e.g. Arun Kumar" required>
+          </div>
+          <div class="field-group">
+            <label for="bookPhone">Mobile Number *</label>
+            <input type="tel" id="bookPhone" placeholder="e.g. +91 98765 43210" required>
+          </div>
+          <div class="field-group">
+            <label for="bookEmail">Email Address *</label>
+            <input type="email" id="bookEmail" placeholder="e.g. arun@example.com" required>
+          </div>
+          <div class="field-group">
+            <label for="bookDate">Travel Date *</label>
+            <input type="date" id="bookDate" required>
+          </div>
+          <div class="field-group">
+            <label for="bookTravelers">Number of Guests *</label>
+            <input type="number" id="bookTravelers" min="1" max="20" value="2" required>
+          </div>
+          <div class="field-group">
+            <label for="bookMeal">Food / Meal Preference</label>
+            <select id="bookMeal">
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Non-Vegetarian">Non-Vegetarian</option>
+              <option value="Vegan">Vegan</option>
+              <option value="Jain / Regional">Jain / Regional</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="bookGift">Free End-of-Tour Gift Selection</label>
+          <select id="bookGift"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="bookPromo">Offer / Promo Code</label>
+          <div class="promo-row">
+            <input type="text" id="bookPromo" placeholder="Enter code (e.g. GVFIRST15)" style="text-transform:uppercase;">
+            <button type="button" id="applyPromoBtn" class="btn btn-outline">Apply</button>
+          </div>
+          <p id="promoFeedback" class="field-feedback"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="bookNotes">Special Requests (Optional)</label>
+          <textarea id="bookNotes" rows="2" placeholder="Window seat, birthday surprise, early check-in, etc."></textarea>
+        </div>
+
+        <div class="price-summary">
+          <div class="summary-row">
+            <span>Subtotal (<span id="sumGuests">2</span> guest(s))</span>
+            <span id="sumSubtotal">₹0</span>
+          </div>
+          <div class="summary-row hidden" id="sumDiscountRow">
+            <span>Offer Discount (<span id="sumPromoCode"></span>)</span>
+            <span class="text-accent" id="sumDiscount">-₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Food, Stay &amp; End-of-Tour Gift</span>
+            <span class="text-good">Included</span>
+          </div>
+          <div class="summary-total">
+            <span>Total Payable</span>
+            <strong id="sumTotal">₹0</strong>
+          </div>
+        </div>
+
+        <p id="bookingError" class="form-error hidden" role="alert"></p>
+
+        <button type="submit" id="confirmBookingBtn" class="btn btn-primary btn-lg btn-block">
+          Confirm Booking
+        </button>
+      </form>
+
+      <!-- Confirmation View -->
+      <div id="bookingConfirmation" class="modal-body confirmation-view hidden">
+        <div class="confirm-logo-wrap">
+          <img src="/assets/images/gv-logo.jpg" alt="GV Travels Logo">
+        </div>
+        <div class="confirm-check" aria-hidden="true">✓</div>
+        <h2 class="thankyou-headline">THANKYOU FOR YOUR BOOKING</h2>
+        <p class="confirm-sub">Your reservation is confirmed with GV Travels. Our team will arrange your food, stay, travel, and end-of-tour gift.</p>
+
+        <div class="ticket-card" id="ticketCard">
+          <div class="ticket-head">
+            <div>
+              <span class="ticket-label">Booking Reference</span>
+              <strong id="confRef" class="ticket-ref">GV-2026-XXXXXX</strong>
+            </div>
+            <span class="ticket-status">CONFIRMED</span>
+          </div>
+          <div class="ticket-body">
+            <div><span>Journey</span><strong id="confTitle">—</strong></div>
+            <div><span>Traveler</span><strong id="confName">—</strong></div>
+            <div><span>Date &amp; Guests</span><strong id="confDateGuests">—</strong></div>
+            <div><span>Food Preference</span><strong id="confMeal">—</strong></div>
+            <div><span>Stay Arranged</span><strong id="confStay">—</strong></div>
+            <div><span>Free End-of-Tour Gift</span><strong id="confGift">—</strong></div>
+            <div><span>Total Amount</span><strong id="confTotal" class="text-accent">—</strong></div>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button type="button" id="printTicketBtn" class="btn btn-outline">Print / Save Ticket</button>
+          <button type="button" id="doneBookingBtn" class="btn btn-primary">Explore More Places</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MY BOOKINGS MODAL (Backend Persisted History)
+       ========================================================= -->
+  <div id="bookingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingsModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="bookingsModal"></div>
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Live Backend Records</p>
+          <h3 id="bookingsModalTitle">My Bookings</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="bookingsModal" aria-label="Close bookings">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="lookup-row">
+          <input type="text" id="lookupRefInput" placeholder="Search by reference (e.g. GV-2026-AB12CD)">
+          <button type="button" id="lookupRefBtn" class="btn btn-outline">Find</button>
+          <button type="button" id="lookupResetBtn" class="btn btn-ghost">All</button>
+        </div>
+        <div id="bookingsList" class="bookings-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js?v=2"></script>
+</body>
+</html>
